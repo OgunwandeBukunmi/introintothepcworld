@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Chewy&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Chewy&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    color: white;
+    /* background: transparent; */
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+/* Your fixed Three.js layer */
+
+.model {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background: transparent;
+    z-index: 1;
+    /* pointer-events: none; */
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* z-index: 1; */
+}
+
+/* Website content */
+
+section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    /* justify-content: center; */
+    align-items: center;
+    gap: 1em;
+    z-index: 2;
+    padding: 2em;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(2.5rem, 6.5vw, 6.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    font-family: "Montserrat Alternates", sans-serif;
+}
+
+/* ==========================================
+   SECTION CARDS (appended; overrides earlier rules)
+   ========================================== */
+
+.content {
+    height: auto;
+    width: min(50%, 620px);
+    padding: 1.75rem 2rem;
+    background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.07), rgba(8, 9, 13, 0) 60%),
+        rgba(8, 9, 13, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* Headings: same font as the hero */
+.content h2 {
+    font-family: "Montserrat Alternates", sans-serif;
+    font-size: clamp(1.1rem, 2vw, 2.2rem);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.35em;
+}
+
+/* Small accent underline using the PC's light colours */
+/* .content h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 0.5em;
+    border-radius: 2px;
+    background: ;
+} */
+
+.content h3 {
+    font-family: "Montserrat Alternates", sans-serif;
+    font-size: clamp(0.65rem, 0.8vw, 0.82rem);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: #7fe7ff;
+    margin-bottom: 1.1em;
+}
+
+/* Body text */
+.content p {
+    font-family: "Cabin", sans-serif;
+    text-transform: none;
+    font-size: clamp(0.82rem, 0.9vw, 0.95rem);
+    font-weight: 400;
+    line-height: 1.55;
+    margin-bottom: 0.9em;
+}
+
+.content_wrapper2 {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+
+.content p:last-child {
+    margin-bottom: 0;
+}
+
+.content .importance {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* The joke: italic with a purple accent bar */
+.content .joke {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.78);
+    padding-left: 0.3em;
+    border-left: 2px solid #8b5cf6;
+}
+
+/* Rivals: smaller, muted, separated by a thin line */
+.content .rivals {
+    font-size: clamp(0.7rem, 0.75vw, 0.8rem);
+    color: rgba(255, 255, 255, 0.55);
+    padding-top: 0.3em;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Right-aligned sections (fans, motherboard): mirror the details */
+.content_wrapper2 .content h2::after {
+    margin-left: auto;
+}
+
+.content_wrapper2 .content .joke {
+    padding-left: 0;
+    padding-right: 0.9em;
+    border-left: none;
+    border-right: 2px solid #8b5cf6;
+}
+
+/* ==========================================
+   CREATOR SECTION
+   ========================================== */
+
+#creator {
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 3rem 1.5rem;
+}
+
+.creator-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 2.25rem 3rem;
+    width: min(90%, 440px);
+    background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(0, 217, 255, 0.05) 50%, rgba(8, 9, 13, 0) 80%),
+        rgba(8, 9, 13, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(139, 92, 246, 0.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.creator-content:hover {
+    transform: translateY(-4px);
+    /* border-color: rgba(127, 231, 255, 0.3); */
+}
+
+.creator-content h2 {
+    font-family: "Montserrat Alternates", sans-serif;
+    font-size: clamp(1rem, 1.35vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+}
+
+.creator-content p {
+    margin: 0;
+}
+
+.creator-content a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.25s ease;
+}
+
+.creator-content a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(127, 231, 255, 0.5);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.35);
+}
+
+.creator-content img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    opacity: 0.9;
+    display: block;
+    transition: opacity 0.2s ease;
+}
+
+.creator-content a:hover img {
+    opacity: 1;
+}
+
+/* Phones: full-width card at the bottom so the PC stays visible above it */
+@media (max-width: 768px) {
+    #experience section {
+        align-items: flex-end;
+    }
+
+    #experience section#creator {
+        align-items: center;
+        min-height: 60vh;
+    }
+
+    .content {
+        width: 100%;
+        padding: 1.25rem;
+        background: rgba(8, 9, 13, 0.72);
+    }
+
+    .creator-content {
+        width: 100%;
+        padding: 1.75rem 1.5rem;
+    }
+}

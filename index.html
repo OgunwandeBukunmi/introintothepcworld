@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Document</title>
+</head>
+
+<body>
+
+  <section class="hero">
+    <h1>INTRO <br> INTO <br>
+      A PC</h1>
+
+  </section>
+  <div id="experience">
+    <section id="case">
+      <!-- done -->
+      <div class="content">
+        <h2>PC CASE</h2>
+        <p class="importance">The case holds every component in place, shields them from dust and knocks, and shapes the
+          airflow that keeps everything cool.</p>
+        <p class="joke">Like Bender from Futurama, it's a tough metal shell around a surprisingly delicate brain, and it
+          still ends up covered in dents.</p>
+        <p class="rivals">Rivals: Corsair, NZXT, Lian Li, Fractal Design, Cooler Master, Phanteks</p>
+      </div>
+    </section>
+
+    <section id="gpu">
+      <!-- done  -->
+      <div class="content">
+        <h2>GPU </h2>
+        <h3>Graphics Processing Unit</h3>
+        <p class="importance">The graphics card renders every pixel you see and powers heavy parallel work like gaming,
+          3D, video editing and AI.</p>
+        <p class="joke">Like Cartman from South Park, it demands the biggest share of the budget, hogs all the power,
+          and throws a loud fan-spinning tantrum when it doesn't get its way.</p>
+        <p class="rivals">Rivals: NVIDIA, AMD, Intel</p>
+      </div>
+    </section>
+
+    <section id="power_unit">
+      <!-- done  -->
+      <div class="content">
+        <h2>Power Unit</h2>
+        <p class="importance">The power supply turns wall electricity into the stable, safe power each component needs,
+          and a bad one can take the whole PC down with it.</p>
+        <p class="joke">Like Homer Simpson running the nuclear plant, you really don't want whoever is in charge of your
+          power to be the cheapest option available.</p>
+        <p class="rivals">Rivals: Corsair, Seasonic, be quiet!, Thermaltake, Cooler Master</p>
+      </div>
+    </section>
+
+    <section id="fans" class="content_wrapper2">
+      <div class="content">
+        <h2>
+          FANS
+        </h2>
+        <p class="importance">Fans move cool air in and hot air out so your processor and graphics card never have to
+          slow themselves down to survive.</p>
+        <p class="joke">Beavis and Butt-Head would never get over the fact that a fan's entire job is to blow.</p>
+        <p class="rivals">Rivals: Noctua, Arctic, Corsair, be quiet!, Lian Li</p>
+      </div>
+    </section>
+
+    <section id="motherboard" class="content_wrapper2">
+      <div class="content">
+        <h2>Motherboard</h2>
+        <p class="importance">The motherboard is the backbone that connects every component, supplies them with power,
+          and lets them all work together as one machine.</p>
+        <p class="joke">Like Malory Archer in Archer, it's the overbearing mother in charge of everyone, and if she's
+          unhappy, nobody in the building gets any work done.</p>
+        <p class="rivals">Rivals: ASUS, MSI, Gigabyte, ASRock</p>
+      </div>
+    </section>
+
+    <section id="cpu" class="content_wrapper2">
+      <div class="content">
+        <h2>
+          CPU
+        </h2>
+        <p class="importance">The processor is the brain that carries out every instruction, so everything from opening
+          an app to running a game depends on how fast it can think.</p>
+        <p class="joke">Like Rick Sanchez, it's the genius running the whole operation, and it gets irritable, and very
+          hot, when you ask too much of it.</p>
+        <p class="rivals">Rivals: Intel, AMD (plus Apple and Qualcomm on the ARM side)</p>
+      </div>
+    </section>
+
+    <section id="ram">
+      <div class="content">
+        <h2>
+          RAM
+        </h2>
+        <p class="importance">RAM is the short-term memory that keeps the apps and files you're using right now
+          instantly accessible, so more of it means smoother multitasking.</p>
+        <p class="joke">Like Peter Griffin from Family Guy, it remembers everything happening right now perfectly and
+          forgets all of it the moment the power goes out.</p>
+        <p class="rivals">Rivals: Corsair, G.Skill, Kingston, TeamGroup</p>
+      </div>
+    </section>
+
+    <section id="ssd">
+      <div class="content">
+        <h2>
+          SSD
+        </h2>
+        <p class="importance">The SSD is the long-term storage that holds your operating system, games and files, and
+          its speed decides how fast everything loads.</p>
+        <p class="joke">Like BoJack Horseman's regrets, everything stored on it sticks around permanently, even after
+          the lights go out.</p>
+        <p class="rivals">Rivals: Samsung, Western Digital, Seagate, Kingston, SK hynix</p>
+      </div>
+    </section>
+
+    <section id="creator">
+      <div class="creator-content">
+        <h2>MADE BY WAYNE</h2>
+        <p>
+          <a href="https://x.com/waynethefuture" target="_blank" rel="noopener noreferrer" aria-label="Wayne on X">
+            <img src="./assets/logo-white.png" alt="X logo">
+          </a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+
+
+
+
+  <!-- <section>
+    <h1>SSD STORAGE</h1>
+  </section>
+
+
+  <section>
+    <h1>CPU</h1>
+  </section>
+
+  <section>
+    <h1>HEAT SINK</h1>
+
+  </section> -->
+  <div class="model"></div>
+
+</body>
+<!-- 1. GSAP Core CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- 2. GSAP ScrollTrigger Plugin CDN (Must come AFTER gsap.min.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- 3. Lenis Smooth Scroll CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
+
+<!-- 4. Three.js & GLTFLoader Import Map (Modern Vanilla JS approach) -->
+<script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+<!-- 5. Your Main JavaScript File (must be type="module" to use Three.js / GLTFLoader imports) -->
+<script type="module" src="main.js"></script>
+
+</html>
