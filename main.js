@@ -228,8 +228,53 @@ let PcMaterials;
 let pcLoaded = false;
 let cpuLoaded = false;
 let cameraRigInitialized = false;
-let websiteLoaded = false
-const loader = new GLTFLoader();
+let websiteLoaded = false;
+
+// ==========================================
+// ASSET LOADER & PROGRESS MANAGER
+// ==========================================
+
+const loaderText = document.querySelector('#loader p');
+
+function dismissLoader() {
+    if (websiteLoaded) return;
+    websiteLoaded = true;
+
+    const loaderEl = document.getElementById('loader');
+    if (!loaderEl) return;
+
+    gsap.to(loaderEl, {
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        onComplete: () => {
+            loaderEl.remove();
+            ScrollTrigger.refresh();
+        }
+    });
+}
+
+const loadingManager = new THREE.LoadingManager(
+    // onLoad
+    () => {
+        if (pcLoaded && cpuLoaded && motherBoardLoaded && ramStickLoaded && ssdLoaded) {
+            dismissLoader();
+        }
+    },
+    // onProgress
+    (url, itemsLoaded, itemsTotal) => {
+        const percent = Math.round((itemsLoaded / itemsTotal) * 100);
+        if (loaderText) {
+            loaderText.textContent = `Loading experience... ${percent}%`;
+        }
+    },
+    // onError
+    (url) => {
+        console.error('Error loading asset:', url);
+    }
+);
+
+const loader = new GLTFLoader(loadingManager);
 
 function storePcBaseOpacities() {
     PcMaterials.forEach((mat) => {
@@ -317,6 +362,7 @@ function tryInitCameraRig() {
 
     cameraRigInitialized = true;
     initCameraRig();
+    dismissLoader();
 }
 
 // const dracoLoader = new DRACOLoader();
@@ -823,18 +869,6 @@ function animate() {
     // if (controls) {
     //     controls.update();
     // }
-    if (!websiteLoaded) {
-        if (motherBoardLoaded && pcLoaded && ssdLoaded && cpuLoaded && ramStickLoaded) {
-            const loader = document.getElementById('loader');
-
-            loader.classList.add('loader-hidden');
-
-            loader.addEventListener('transitionend', () => {
-                loader.remove();
-            });
-            websiteLoaded = true
-        }
-    }
 
     composer.render();
 
