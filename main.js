@@ -227,8 +227,41 @@ let PcMaterials;
 let pcLoaded = false;
 let cpuLoaded = false;
 let cameraRigInitialized = false;
-
 const loader = new GLTFLoader();
+
+function storePcBaseOpacities() {
+    PcMaterials.forEach((mat) => {
+        mat.userData.baseOpacity = mat.opacity;
+    });
+}
+
+
+function setPcVisibility(v) {
+    PcMaterials.forEach((mat) => {
+        mat.opacity = mat.userData.baseOpacity * v;
+    });
+}
+
+// function getEachPcMaterialOpacity() {
+//     if (!pcLoaded) return;
+//     const materialsAndOpacity = {}
+
+//     PcMaterials.traverse((node) => {
+//         if (!node.isMesh) return;
+
+//         const originalMaterials = Array.isArray(node.material)
+//             ? node.material
+//             : [node.material];
+
+//         originalMaterials.forEach((material) => {
+//             if (materialsAndOpacity[material.name]) materialsAndOpacity[material.name] = material.opacity;
+//             materialsAndOpacity[material.name] = material.opacity
+//         })
+
+
+//     })
+//     return materialsAndOpacity
+// }
 
 function isMobile() {
     const isSmallScreen = window.innerWidth <= 768 || window.matchMedia('(max-width: 768px)').matches;
@@ -722,11 +755,12 @@ loader.load(
         );
 
         camera.lookAt(0, 0, 0);
-        // console.log(camera.position, camera.rotation, pivot.rotation)
+        console.log(camera.position, camera.rotation, pivot.rotation)
 
 
 
         pcLoaded = true;
+        storePcBaseOpacities()
         tryInitCameraRig();
         animate();
 
@@ -935,14 +969,14 @@ let camera_position = {
         }
     }, creator: {
         position: {
-            x: 0,
-            y: maxDim * 0.4,
-            z: maxDim * 2.2
+            x: -0.014333204159996837,
+            y: 2.075013436054889,
+            z: 11.075013436054889,
         },
         rotation: {
-            x: -0.1798534997924783,
-            y: 0,
-            z: 0,
+            x: -0.19273393546552606,
+            y: 0.021117557986651526,
+            z: 0.004120896780184453,
         }
     }
 
@@ -1213,7 +1247,7 @@ function initCameraRig() {
             selector: "#creator",
             position: camera_position.creator.position,
             rotation: camera_position.creator.rotation,
-            pivot: { x: rad(0), y: rad(0) },
+            pivot: { x: rad(0), y: rad(90) },
         },
 
     ];
@@ -1785,6 +1819,7 @@ function initCameraRig() {
         const startPosition = previousPosition.clone();
         const endPosition = shot.position;
 
+
         const startQuaternion = previousQuaternion.clone();
         const endQuaternion = getQuaternion(shot.rotation);
 
@@ -1803,6 +1838,41 @@ function initCameraRig() {
                 start: "top bottom",
                 end: "top 25%",
                 scrub: 1,
+                onEnter: () => {
+                    // Switch to non-transparent cleanly with shader recompilation
+                    // if (PcMaterials) {
+                    //     PcMaterials.forEach((mat) => {
+                    //         mat.transparent = false;
+                    //         mat.needsUpdate = true;
+                    //     });
+                    // }
+                },
+                onLeave: () => {
+                    if (PcMaterials) {
+                        PcMaterials.forEach((mat) => {
+                            mat.transparent = true;
+                            mat.needsUpdate = true;
+                        });
+                    }
+                },
+                onEnterBack: () => {
+                    //  if (PcMaterials) {
+                    //       PcMaterials.forEach((mat) => {
+                    //            mat.transparent = false;
+                    //             mat.needsUpdate = true;
+                    //          });
+                    //       }
+                },
+                onLeaveBack: () => {
+
+                    if (PcMaterials) {
+                        PcMaterials.forEach((mat) => {
+                            mat.transparent = true;
+                            mat.needsUpdate = true;
+                        });
+                    }
+                }
+
                 // markers: true,
             }
         });
@@ -1834,6 +1904,7 @@ function initCameraRig() {
                         endQuaternion,
                         rotationProgress.value
                     );
+                    setPcVisibility(rotationProgress.value);
                 },
                 immediateRender: false
             },
@@ -1856,10 +1927,6 @@ function initCameraRig() {
             },
             0
         );
-        tl.to(PcMaterials, {
-            opacity: 1,
-            ease: "none",
-        }, 0)
 
 
         // The next section starts where this one finishes
