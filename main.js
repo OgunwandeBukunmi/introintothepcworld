@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+// import { DRACOLoader } from 'three/examples/jsmloaders/DRACOLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -227,6 +228,7 @@ let PcMaterials;
 let pcLoaded = false;
 let cpuLoaded = false;
 let cameraRigInitialized = false;
+let websiteLoaded = false
 const loader = new GLTFLoader();
 
 function storePcBaseOpacities() {
@@ -317,7 +319,12 @@ function tryInitCameraRig() {
     initCameraRig();
 }
 
+// const dracoLoader = new DRACOLoader();
+// // Point to the official Google CDN decoder files (or host them locally in your public folder)
+// dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
 
+// // 3. Attach Draco to the GLTF loader
+// loader.setDRACOLoader(dracoLoader);
 
 // Load SSD model
 loader.load("./assets/newssd.glb", (gltf) => {
@@ -772,6 +779,8 @@ loader.load(
         console.error('Error loading PC model:', error);
     }
 );
+
+
 // ----------------------------------
 // ORBIT CONTROLS
 // ----------------------------------
@@ -814,6 +823,18 @@ function animate() {
     // if (controls) {
     //     controls.update();
     // }
+    if (!websiteLoaded) {
+        if (motherBoardLoaded && pcLoaded && ssdLoaded && cpuLoaded && ramStickLoaded) {
+            const loader = document.getElementById('loader');
+
+            loader.classList.add('loader-hidden');
+
+            loader.addEventListener('transitionend', () => {
+                loader.remove();
+            });
+            websiteLoaded = true
+        }
+    }
 
     composer.render();
 
