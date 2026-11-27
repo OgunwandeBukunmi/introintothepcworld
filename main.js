@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-// import { DRACOLoader } from 'three/examples/jsmloaders/DRACOLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -365,12 +365,12 @@ function tryInitCameraRig() {
     dismissLoader();
 }
 
-// const dracoLoader = new DRACOLoader();
-// // Point to the official Google CDN decoder files (or host them locally in your public folder)
-// dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+const dracoLoader = new DRACOLoader();
+// Point to the official Google CDN decoder files (or host them locally in your public folder)
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
 
-// // 3. Attach Draco to the GLTF loader
-// loader.setDRACOLoader(dracoLoader);
+// 3. Attach Draco to the GLTF loader
+loader.setDRACOLoader(dracoLoader);
 
 // Load SSD model
 loader.load("./assets/newssd.glb", (gltf) => {
@@ -499,7 +499,7 @@ loader.load("./assets/ram_stick.glb", (gltf) => {
 });
 
 // Load Motherboard model
-loader.load("./assets/motherboard.glb", (gltf) => {
+loader.load("./assets/motherboard-compressed.glb", (gltf) => {
     const motherboard = gltf.scene;
 
     // Enable shadows and basic material tweaks
@@ -653,7 +653,7 @@ loader.load("./assets/cpu.glb", (gltf) => {
 
 
 loader.load(
-    './assets/pc.glb',
+    './assets/pc-compressed.glb',
 
     (gltf) => {
 
