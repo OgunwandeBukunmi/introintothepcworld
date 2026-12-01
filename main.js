@@ -311,14 +311,15 @@ function setPcVisibility(v) {
 // }
 
 function isMobile() {
-    const isSmallScreen = window.innerWidth <= 768 || window.matchMedia('(max-width: 768px)').matches;
-    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    const isMobileAgent = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const isNarrowScreen = window.innerWidth <= 768 || window.matchMedia('(max-width: 768px)').matches;
+    const isMobileUA = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent) && window.innerWidth <= 1024);
 
-    return isSmallScreen || (isTouchDevice && isMobileAgent);
+    return isNarrowScreen || isMobileUA;
 }
-
+const ismobile = isMobile();
 const mobileScalar = isMobile() ? 0.6 : 1;
+
 
 function getModelMaterials(model, initialOpacity = 1, transparent = true) {
     const materials = [];
@@ -361,6 +362,7 @@ function tryInitCameraRig() {
     if (!pcLoaded || !cpuLoaded || cameraRigInitialized || !motherBoardLoaded || !ramStickLoaded || !ssdLoaded) return;
 
     cameraRigInitialized = true;
+
     initCameraRig();
     dismissLoader();
 }
@@ -532,6 +534,7 @@ loader.load("./assets/motherboard-compressed.glb", (gltf) => {
     motherBoardModel.position.sub(center);
 
     // Scale to fit the scene
+
     motherBoardModel.scale.setScalar(0.1 * mobileScalar);
 
 
@@ -629,10 +632,16 @@ loader.load("./assets/cpu.glb", (gltf) => {
 
 
     // Reduce size
+
     cpuModel.scale.setScalar(0.13 * mobileScalar);
 
     // Position underneath PC
+
     cpuModel.position.set(0.4, 0.9, -0.75);
+
+    if (ismobile) {
+        cpuModel.position.set(0.4, 0.3, -0.9);
+    }
 
     // Ensure pivot exists and add CPU model
     if (!pivot) {
@@ -926,6 +935,118 @@ window.addEventListener('keydown', (event) => {
 // renderer.setClearColor(0x000000, 0);
 // Camera Position: Vector3x: -11.951875713001922y: 2.007661025767618z: -4.08503784190984[[Prototype]]: Object
 
+let mobile_camera_position = {
+    case: {
+        position: {
+            x: -1.5,
+            y: 0.8750640328277354,
+            z: 8.5,
+        },
+        rotation: {
+            x: -0.08657298970400916,
+            y: -0.0240704228860636,
+            z: -0.057429841496520855,
+        }
+    },
+    power_unit: {
+        position: {
+            x: -4,
+            y: -0.8819570000000005,
+            z: 5.950762,
+
+
+        },
+        rotation: {
+            x: -0.042880137162020146,
+            y: -0.94193474909260905,
+            z: -0.018348557837522914,
+        }
+    },
+    fans: {
+        position: {
+            x: -3,
+            y: 0.30893107434197853,
+            z: 5.778306544893073
+        },
+        rotation: {
+            x: -0.042880137162020146,
+            y: -0.94193474909260905,
+            z: -0.018348557837522914,
+        }
+    },
+    gpu: {
+        position: {
+            x: -1.4853510491643662,
+            y: 0.2204834852244933,
+            z: 6.4185546790032433,
+        }, rotation: {
+            x: -0.1467517771872176,
+            y: 0.15237819262238645,
+            z: 0.007555248725368487,
+        }
+    },
+    motherboard: {
+        position: {
+            x: -3.0500688564238345,
+            y: 0.10901899886160302,
+            z: 2.948513504013912,
+        },
+        rotation: {
+            x: -0.019068002798039073,
+            y: -0.5672829621218044,
+            z: -0.0102469331801587,
+        }
+    },
+    cpu: {
+        position: {
+            x: -3.0500688564238345,
+            y: 0.10901899886160302,
+            z: 2.948513504013912,
+        },
+        rotation: {
+            x: -0.019068002798039073,
+            y: -0.5672829621218044,
+            z: -0.0102469331801587,
+        }
+    },
+    ram: {
+        position: {
+            x: -1.1154943566019,
+            y: 0.79709281939167,
+            z: 0.5221722765495925,
+        },
+        rotation: {
+            x: 0,
+            y: -1.089052620706051,
+            z: 0,
+        }
+    }, ssd: {
+        position: {
+            x: -0.797763127133508,
+            y: 0.3876641068123296,
+            z: 0.32152538268055,
+        },
+        rotation: {
+            x: -0.06257548945128902,
+            y: -0.1537042678346618,
+            z: -0.013267222313644678,
+        }
+    }, creator: {
+        position: {
+            x: -0.54333204159996837,
+            y: 1.075013436054889,
+            z: 13.575013436054889,
+        },
+        rotation: {
+            x: -0.19273393546552606,
+            y: 0.021117557986651526,
+            z: 0.004120896780184453,
+        }
+    }
+
+
+
+}
 let camera_position = {
     case: {
         position: {
@@ -941,6 +1062,18 @@ let camera_position = {
     },
     power_unit: {
         position: {
+            x: -1.6853510000000003,
+            y: -0.58843699999999695,
+            z: 3.6185549999999987
+        },
+        rotation: {
+            x: -0.5383605499426589,
+            y: -0.009489595270738579,
+            z: 0.0020839904901246474,
+        }
+    },
+    fans: {
+        position: {
             x: -0.5,
             y: 0.5819570000000005,
             z: 3.950762,
@@ -951,18 +1084,6 @@ let camera_position = {
             x: -0.042880137162020146,
             y: -0.44193474909260905,
             z: -0.018348557837522914,
-        }
-    },
-    fans: {
-        position: {
-            x: -1.6853510000000003,
-            y: -0.58843699999999695,
-            z: 3.6185549999999987
-        },
-        rotation: {
-            x: -0.5383605499426589,
-            y: -0.009489595270738579,
-            z: 0.0020839904901246474,
         }
     },
     gpu: {
@@ -1243,69 +1364,137 @@ function initCameraRig() {
     let previousPivotRotation = pivot.rotation.clone();
 
     // Each section has its own destination
-    const shots = [
-        {
-            selector: "#case",
-            position: camera_position.case.position,
-            rotation: camera_position.case.rotation,
-            pivot: {
-                x: rad(-15),
-                y: rad(-75)
-            }
-        },
-        {
-            selector: "#gpu",
-            position: camera_position.gpu.position,
-            rotation: camera_position.gpu.rotation,
-            pivot: { x: rad(0), y: rad(80) }
-        },
-        {
-            selector: "#power_unit",
-            position: camera_position.fans.position,
-            rotation: camera_position.fans.rotation,
-            pivot: { x: rad(0), y: rad(140) }
-        },
-        {
-            selector: "#fans",
-            position: camera_position.power_unit.position,
-            rotation: camera_position.power_unit.rotation,
-            pivot: { x: rad(0), y: rad(125) }
-        },
-        {
-            selector: "#motherboard",
-            position: camera_position.motherboard.position,
-            rotation: camera_position.motherboard.rotation,
-            pivot: { x: rad(0), y: rad(60) },
-            materials: motherBoardMaterials
-        },
-        {
-            selector: "#cpu",
-            position: camera_position.cpu.position,
-            rotation: camera_position.cpu.rotation,
-            pivot: { x: rad(0), y: rad(60) },
-            materials: cpuMaterials,
-        },
-        {
-            selector: "#ram",
-            position: camera_position.ram.position,
-            rotation: camera_position.ram.rotation,
-            pivot: { x: rad(0), y: rad(60) },
-            materials: ramStickMaterials,
-        },
-        {
-            selector: "#ssd",
-            position: camera_position.ssd.position,
-            rotation: camera_position.ssd.rotation,
-            pivot: { x: rad(0), y: rad(60) },
-            materials: ssdMaterials,
-        }, {
-            selector: "#creator",
-            position: camera_position.creator.position,
-            rotation: camera_position.creator.rotation,
-            pivot: { x: rad(0), y: rad(90) },
-        },
+    function renderShots() {
+        const mobileShots = [
+            {
+                selector: "#case",
+                position: mobile_camera_position.case.position,
+                rotation: mobile_camera_position.case.rotation,
+                pivot: {
+                    x: rad(-15),
+                    y: rad(-60)
+                }
+            },
+            {
+                selector: "#gpu",
+                position: mobile_camera_position.gpu.position,
+                rotation: mobile_camera_position.gpu.rotation,
+                pivot: { x: rad(0), y: rad(80) }
+            },
+            {
+                selector: "#power_unit",
+                position: mobile_camera_position.power_unit.position,
+                rotation: mobile_camera_position.power_unit.rotation,
+                pivot: { x: rad(0), y: rad(95) }
+            },
+            {
+                selector: "#fans",
+                position: mobile_camera_position.fans.position,
+                rotation: mobile_camera_position.fans.rotation,
+                pivot: { x: rad(0), y: rad(75) }
+            },
+            {
+                selector: "#motherboard",
+                position: mobile_camera_position.motherboard.position,
+                rotation: mobile_camera_position.motherboard.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: motherBoardMaterials
+            },
+            {
+                selector: "#cpu",
+                position: mobile_camera_position.cpu.position,
+                rotation: mobile_camera_position.cpu.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: cpuMaterials,
+            },
+            {
+                selector: "#ram",
+                position: mobile_camera_position.ram.position,
+                rotation: mobile_camera_position.ram.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: ramStickMaterials,
+            },
+            {
+                selector: "#ssd",
+                position: mobile_camera_position.ssd.position,
+                rotation: mobile_camera_position.ssd.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: ssdMaterials,
+            }, {
+                selector: "#creator",
+                position: mobile_camera_position.creator.position,
+                rotation: mobile_camera_position.creator.rotation,
+                pivot: { x: rad(0), y: rad(90) },
+            },
 
-    ];
+        ];
+        const Pcshots = [
+            {
+                selector: "#case",
+                position: camera_position.case.position,
+                rotation: camera_position.case.rotation,
+                pivot: {
+                    x: rad(-15),
+                    y: rad(-75)
+                }
+            },
+            {
+                selector: "#gpu",
+                position: camera_position.gpu.position,
+                rotation: camera_position.gpu.rotation,
+                pivot: { x: rad(0), y: rad(80) }
+            },
+            {
+                selector: "#power_unit",
+                position: camera_position.power_unit.position,
+                rotation: camera_position.power_unit.rotation,
+                pivot: { x: rad(0), y: rad(125) }
+            },
+            {
+                selector: "#fans",
+                position: camera_position.fans.position,
+                rotation: camera_position.fans.rotation,
+                pivot: { x: rad(0), y: rad(140) }
+            },
+            {
+                selector: "#motherboard",
+                position: camera_position.motherboard.position,
+                rotation: camera_position.motherboard.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: motherBoardMaterials
+            },
+            {
+                selector: "#cpu",
+                position: camera_position.cpu.position,
+                rotation: camera_position.cpu.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: cpuMaterials,
+            },
+            {
+                selector: "#ram",
+                position: camera_position.ram.position,
+                rotation: camera_position.ram.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: ramStickMaterials,
+            },
+            {
+                selector: "#ssd",
+                position: camera_position.ssd.position,
+                rotation: camera_position.ssd.rotation,
+                pivot: { x: rad(0), y: rad(60) },
+                materials: ssdMaterials,
+            }, {
+                selector: "#creator",
+                position: camera_position.creator.position,
+                rotation: camera_position.creator.rotation,
+                pivot: { x: rad(0), y: rad(90) },
+            },
+
+        ];
+        return isMobile() ? mobileShots : Pcshots;
+    }
+
+    const shots = renderShots()
 
     // let startPosition
     // let endPosition
@@ -1338,7 +1527,7 @@ function initCameraRig() {
             scrollTrigger: {
                 trigger: shot.selector,
                 start: "top bottom",
-                end: "top 25%",
+                end: "top 50%",
                 scrub: 1,
                 // markers: true
             }
@@ -1437,7 +1626,7 @@ function initCameraRig() {
             scrollTrigger: {
                 trigger: shot.selector,
                 start: "top bottom",
-                end: "top 25%",
+                end: "top 50%",
                 scrub: 1,
                 // markers: true,
                 // onEnter: () => {
@@ -1603,7 +1792,7 @@ function initCameraRig() {
             scrollTrigger: {
                 trigger: shot.selector,
                 start: "top bottom",
-                end: "top 25%",
+                end: "top 50%",
                 scrub: 1,
                 // markers: true,
                 onEnter: () => {
@@ -1787,7 +1976,7 @@ function initCameraRig() {
             scrollTrigger: {
                 trigger: shot.selector,
                 start: "top bottom",
-                end: "top 25%",
+                end: "top 50%",
                 scrub: 1,
                 // markers: true,
             }
@@ -1890,8 +2079,8 @@ function initCameraRig() {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: shot.selector,
-                start: "top bottom",
-                end: "top 25%",
+                start: "25% bottom",
+                end: "25% 50%",
                 scrub: 1,
                 onEnter: () => {
                     // Switch to non-transparent cleanly with shader recompilation
@@ -2007,4 +2196,3 @@ function initCameraRig() {
 
 
 }
-

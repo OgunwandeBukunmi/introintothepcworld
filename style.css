@@ -57,7 +57,7 @@ section {
 
 h1 {
     text-align: center;
-    font-size: clamp(2.5rem, 6.5vw, 6.5rem);
+    font-size: clamp(3rem, 7.2vw, 7.2rem);
     font-weight: 500;
     line-height: 1.05;
     font-family: "Montserrat Alternates", sans-serif;
@@ -246,6 +246,11 @@ h1 {
 
 /* Phones: full-width card at the bottom so the PC stays visible above it */
 @media (max-width: 768px) {
+    .hero {
+        justify-content: center;
+    }
+
+
     #experience section {
         align-items: flex-end;
     }
